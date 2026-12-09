@@ -12,7 +12,7 @@ import java.util.Optional;
 public class ItemLookup {
 
     /**
-     * 文字列（例: "minecraft:grass_block" または "#minecraft:planks"）から HolderSet<Biome> を取得
+     * 文字列（例: "minecraft:grass_block" または "#minecraft:planks"）から TagKey<Item> を取得
      */
     public static TagKey<Item> getTagkey(String biomeInput) {
         // 先頭が '#' の場合はタグとして処理
