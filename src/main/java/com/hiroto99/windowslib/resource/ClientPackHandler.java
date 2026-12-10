@@ -59,7 +59,7 @@ public class ClientPackHandler {
                     }
                 }
             } catch (Exception e) {
-                System.err.println("Failed to scan package for packets: " + packagePath);
+                System.err.println("Failed to scan package for VirtualTextures: " + packagePath);
                 e.printStackTrace();
             }
         }
@@ -145,6 +145,9 @@ public class ClientPackHandler {
             );
 
             // 2. 新規アイテムの場合はモデルJSONと Client Item JSON（26.1系必須）を登録
+            if (texturetoItem != null) {
+                continue;
+            }
             String ModelPath = rawLocation.getNamespace() + ":" + rawLocation.getPath();
             Identifier modelPath = ModelLocationUtils.getModelLocation(texturetoItem);
 
