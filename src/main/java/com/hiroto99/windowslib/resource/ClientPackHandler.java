@@ -183,6 +183,9 @@ public class ClientPackHandler {
     private static byte[] createDynamicTexturePng(List2D<Color> pixels) {
         BufferedImage image = new BufferedImage(pixels.width(), pixels.height(), BufferedImage.TYPE_INT_ARGB);
         for (var entry : pixels) {
+            if (entry.value() == null) {
+                continue;
+            }
             image.setRGB(entry.x(), entry.y(), entry.value().getRGB());
         }
 
